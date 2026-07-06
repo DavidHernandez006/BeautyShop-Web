@@ -1,0 +1,169 @@
+/* estilos.css -- Estilos base de BeautyShop
+   El layout, grid, formularios, botones base y navegacion usan
+   utilidades y componentes de Bootstrap 5 directamente en el HTML.
+   Aqui solo viven los tokens de marca y los pocos elementos con
+   identidad visual propia (gradientes, tarjetas, chips, badges). */
+
+:root {
+  --color-primario: #FF69B4;
+  --color-primario-rgb: 255, 105, 180;
+  --color-secundario: #D8B4FE;
+  --color-terciario: #FFCCBC;
+  --color-base: #121212;
+  --color-superficie: #1A1A1A;
+  --color-texto: #FFFFFF;
+  --color-texto-rgb: 255, 255, 255;
+  --color-texto-suave: #BDBDBD;
+  --color-borde: rgba(255, 255, 255, .1);
+  --radio: 14px;
+  --sombra: 0 4px 14px rgba(0, 0, 0, .25);
+  --fuente-titulos: "Playfair Display", serif;
+  --fuente-ui: "Inter", sans-serif;
+
+  /* Puente hacia Bootstrap: body, .border, .form-control, .text-muted
+     y las utilidades *-primary heredan el tema de marca sin CSS extra.
+     Las variantes -rgb son las que usan .text-body/.text-primary/etc,
+     sin ellas el texto queda con el negro por defecto de Bootstrap. */
+  --bs-body-bg: var(--color-base);
+  --bs-body-color: var(--color-texto);
+  --bs-body-color-rgb: var(--color-texto-rgb);
+  --bs-body-font-family: var(--fuente-ui);
+  --bs-border-color: var(--color-borde);
+  --bs-border-radius: var(--radio);
+  --bs-border-radius-lg: var(--radio);
+  --bs-secondary-color: var(--color-texto-suave);
+  --bs-link-color: var(--color-primario);
+  --bs-link-hover-color: var(--color-secundario);
+  --bs-primary: var(--color-primario);
+  --bs-primary-rgb: var(--color-primario-rgb);
+}
+
+img { max-width: 100%; display: block; }
+
+/* TIPOGRAFIA Y SUPERFICIES DE MARCA */
+.logo-marca, .titulo-seccion, .hero-v2 h1, .fuente-titulos { font-family: var(--fuente-titulos); }
+.logo-marca { font-size: 24px; font-weight: 700; color: var(--color-primario); }
+.panel-marca { background: linear-gradient(160deg, var(--color-primario), var(--color-secundario)); }
+.card, .form-control, .input-group-text {
+  background-color: var(--color-superficie) !important;
+  border-color: var(--color-borde) !important;
+  color: var(--color-texto) !important;
+}
+.card { box-shadow: var(--sombra); }
+.form-control:focus { border-color: var(--color-primario); box-shadow: 0 0 0 .2rem rgba(255, 105, 180, .15); }
+
+/* HEADER: blur que Bootstrap no trae de fabrica */
+.encabezado { backdrop-filter: blur(10px); background: rgba(18, 18, 18, .9); }
+.navbar .nav-link { color: var(--color-texto-suave); font-weight: 600; }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: var(--color-primario); }
+.boton-tema { border: none; background: none; color: var(--color-texto); font-size: 18px; padding: 6px; }
+
+/* BOTONES: reusan .btn de Bootstrap, solo se tematizan sus variables */
+.btn-primary {
+  --bs-btn-bg: var(--color-primario);
+  --bs-btn-border-color: var(--color-primario);
+  --bs-btn-hover-bg: var(--color-secundario);
+  --bs-btn-hover-border-color: var(--color-secundario);
+  --bs-btn-active-bg: var(--color-secundario);
+  --bs-btn-color: #121212;
+  --bs-btn-hover-color: #121212;
+  font-weight: 700;
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--color-texto);
+  --bs-btn-border-color: var(--color-borde);
+  --bs-btn-hover-bg: var(--color-primario);
+  --bs-btn-hover-border-color: var(--color-primario);
+  --bs-btn-hover-color: #121212;
+}
+
+/* TARJETA DE PRODUCTO */
+.tarjeta-producto:hover { transform: translateY(-4px); }
+.imagen-producto-wrap { position: relative; border-radius: 10px; overflow: hidden; }
+.imagen-producto { width: 100%; height: 200px; object-fit: cover; }
+.etiqueta-producto {
+  position: absolute; top: 10px; left: 10px;
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; color: #121212;
+  background: var(--color-terciario);
+}
+.etiqueta-producto.descuento { left: auto; right: 10px; background: var(--color-primario); color: #fff; }
+.categoria-producto { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--color-secundario); }
+.precio-producto { color: var(--color-primario); font-weight: 700; font-size: 17px; }
+.precio-tachado { text-decoration: line-through; font-weight: 400; font-size: 13px; margin-left: 8px; }
+
+/* CHIPS DE CATEGORIA (catalogo) */
+.chip-categoria.activo { background: var(--color-primario); border-color: var(--color-primario); color: #121212; }
+
+/* PERFIL: avatar con degradado (Bootstrap no trae gradientes de marca) */
+.avatar-perfil {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+  display: flex; align-items: center; justify-content: center; font-size: 34px; color: #121212;
+  border: 4px solid var(--color-superficie);
+}
+
+/* CARRITO */
+.subtotal-item-carrito { font-weight: 700; }
+.fila-resumen.total { border-top: 1px solid var(--color-borde); padding-top: 14px; }
+#boton-comprar:disabled { opacity: .5; cursor: not-allowed; }
+
+/* PIE DE PAGINA */
+.pie-pagina strong { color: var(--color-primario); }
+
+/* HERO V2 */
+.hero-v2 { position: relative; overflow: hidden; padding: 6rem 0 5rem; }
+.hero-v2::before, .hero-v2::after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; filter: blur(90px); opacity: .35; z-index: 0; }
+.hero-v2::before { background: var(--color-primario); top: -120px; left: -100px; }
+.hero-v2::after { background: var(--color-secundario); bottom: -140px; right: -80px; }
+.hero-v2 .container { position: relative; z-index: 1; }
+
+.hero-v2 .eyebrow { color: var(--color-primario); letter-spacing: .15em; font-weight: 700; font-size: .8rem; }
+.hero-v2 h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1.05; }
+.hero-v2 .gradiente-texto {
+  background: linear-gradient(120deg, var(--color-primario), var(--color-secundario) 60%, var(--color-terciario));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-v2 .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(var(--color-primario-rgb), .45); }
+
+.hero-v2 .collage img { position: absolute; border-radius: var(--radio); box-shadow: var(--sombra); transition: transform .35s ease; }
+.hero-v2 .img-a { width: 62%; top: 0; left: 0; transform: rotate(-4deg); }
+.hero-v2 .img-b { width: 46%; right: 0; bottom: -8%; transform: rotate(6deg); }
+.hero-v2 .collage img:hover { transform: scale(1.05) rotate(0deg); z-index: 2; }
+
+.hero-v2 .badge-flotante {
+  position: absolute; top: 6%; right: -6%;
+  background: rgba(255,255,255,.08); backdrop-filter: blur(10px);
+  border: 1px solid var(--color-borde); border-radius: var(--radio);
+  padding: .6rem 1rem; animation: flotar 4s ease-in-out infinite;
+}
+@keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+@media (max-width: 991px) {
+  .hero-v2 .collage { height: 320px; margin-top: 2rem; }
+  .hero-v2 .badge-flotante { right: 4%; }
+}
+
+/* DETALLE DE PRODUCTO (antes con estilos inline) */
+#detalle-imagen { height: 420px; object-fit: cover; }
+#detalle-nombre { font-size: 28px; }
+#detalle-precio { font-size: 22px; }
+.boton-detalle-principal { min-width: 220px; }
+.boton-detalle-secundario { min-width: 160px; }
+
+/* RESPONSIVE (tablets y moviles) */
+html { overflow-x: hidden; }
+
+@media (max-width: 768px) {
+  .hero-v2 { padding: 4rem 0 3rem; }
+  #detalle-imagen { height: 280px; }
+  #detalle-nombre { font-size: 22px; }
+  #detalle-precio { font-size: 19px; }
+}
+
+@media (max-width: 576px) {
+  .item-carrito { flex-direction: column; text-align: center; }
+  .cantidad-item-carrito { justify-content: center; }
+  .subtotal-item-carrito { text-align: center !important; }
+  .boton-detalle-principal, .boton-detalle-secundario { min-width: 0; width: 100%; }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeautyShop | Belleza que se nota</title>
+  <script>document.documentElement.dataset.tema = localStorage.getItem("beautyshop-tema") || "oscuro";</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/modo-oscuro.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+  <header class="encabezado sticky-top border-bottom">
+    <nav class="navbar navbar-expand-md">
+      <div class="container">
+        <a href="index.html" class="navbar-brand logo-marca">BeautyShop</a>
+        <button class="navbar-toggler border-0 text-body" type="button" data-bs-toggle="collapse" data-bs-target="#menu-navegacion" data-i18n-aria="nav.abrirMenu" aria-label="Abrir menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="menu-navegacion">
+          <ul class="navbar-nav me-auto ms-md-4 gap-md-3">
+            <li class="nav-item"><a href="index.html" class="nav-link active" data-i18n="nav.inicio">Inicio</a></li>
+            <li class="nav-item"><a href="pages/catalogo.html" class="nav-link" data-i18n="nav.catalogo">Catálogo</a></li>
+            <li class="nav-item"><a href="pages/perfil.html" class="nav-link" data-i18n="nav.perfil">Perfil</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-3 mt-3 mt-md-0">
+            <button type="button" class="boton-tema" data-i18n-aria="nav.cambiarTema" aria-label="Cambiar tema"><i class="fa-solid fa-sun"></i></button>
+            <button type="button" class="boton-idioma btn btn-sm btn-outline-secondary" data-i18n-aria="nav.cambiarIdioma" aria-label="Cambiar idioma">EN</button>
+            <a href="pages/carrito.html" class="position-relative fs-5 text-body" data-i18n-aria="nav.carrito" aria-label="Carrito">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="contador-carrito position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-primary">0</span>
+            </a>
+            <a href="pages/favoritos.html" class="position-relative fs-5 text-body" data-i18n-aria="nav.favoritos" aria-label="Favoritos">
+              <i class="fa-regular fa-heart"></i>
+              <span class="contador-favoritos position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-primary">0</span>
+            </a>
+            <a href="pages/login.html" class="btn btn-outline-secondary btn-sm" data-i18n="nav.iniciarSesion">Iniciar sesión</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-v2 container-fluid py-5">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7 text-lg-start text-center">
+            <span class="eyebrow d-block mb-3" data-i18n="home.eyebrow">COLECCIÓN 2026</span>
+            <h1 class="mb-4"><span data-i18n="home.tituloPrefijo">Belleza que</span> <span class="gradiente-texto" data-i18n="home.tituloDestacado">se nota</span></h1>
+            <p class="text-muted mb-4 mx-auto mx-lg-0" style="max-width:480px" data-i18n="home.subtitulo">
+              Maquillaje, skincare, cabello, fragancias y uñas — todo en un solo lugar, pensado para tu rutina real.
+            </p>
+            <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap">
+              <a href="pages/catalogo.html" class="btn btn-primary btn-lg rounded-pill px-4" data-i18n="home.verCatalogo">Ver catálogo</a>
+              <a href="#destacados" class="btn btn-outline-secondary btn-lg rounded-pill px-4" data-i18n="home.verDestacados">Ver destacados</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="collage position-relative mx-auto" style="max-width:380px;height:380px">
+              <img src="assets/images/21-perfume-floral-bloom.jfif" class="img-a" alt="Perfume floral">
+              <img src="assets/images/2-labial-liquido-rojo-clasico.png" class="img-b" alt="Labial líquido">
+              <div class="badge-flotante small fw-semibold" data-i18n="home.badge">★ 4.9 · +500 productos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container py-4" id="destacados">
+      <h2 class="titulo-seccion text-center mb-4" data-i18n="home.destacadosTitulo">Destacados</h2>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3" id="grid-destacados"></div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina border-top text-center text-muted py-5 mt-5">
+    <p><strong>BeautyShop</strong> — <span data-i18n="footer.tagline">Belleza de calidad para todos los días.</span></p>
+    <p data-i18n="footer.copyright">© 2026 BeautyShop. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/productos.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/favoritos.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modo-oscuro.js"></script>
+  <script src="js/traduccion.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* modo-oscuro.css -- Variables del tema claro
+   El tema oscuro (default) vive en estilos.css :root.
+   Aqui solo se sobrescriben las variables cuando <html data-tema="claro">. */
+
+:root[data-tema="claro"] {
+  --color-primario: #E0577A;
+  --color-primario-rgb: 224, 87, 122;
+  --color-secundario: #B98CCB;
+  --color-terciario: #FFD9E8;
+  --color-base: #FFF6F3;
+  --color-superficie: #FFFFFF;
+  --color-texto: #2E1F2E;
+  --color-texto-rgb: 46, 31, 46;
+  --color-texto-suave: #8C7688;
+  --color-borde: rgba(46, 31, 46, .08);
+  --sombra: 0 4px 18px rgba(224, 87, 122, .14);
+}
+
+:root[data-tema="claro"] .encabezado {
+  background: rgba(255, 246, 243, .9);
+}
+
+:root[data-tema="claro"] .btn-primary {
+  --bs-btn-color: #FFF6F3;
+  --bs-btn-hover-color: #FFF6F3;
+}
+:root[data-tema="claro"] .chip-categoria.activo {
+  color: #FFF6F3;
+}
+
+:root[data-tema="claro"] .avatar-perfil,
+:root[data-tema="claro"] .etiqueta-producto.descuento {
+  color: #FFFFFF;
+}

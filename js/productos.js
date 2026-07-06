@@ -1,0 +1,42 @@
+// productos.js
+
+const CATEGORIAS = [
+  { id: 1, nombre: "Maquillaje" },
+  { id: 2, nombre: "Skincare" },
+  { id: 3, nombre: "Cabello" },
+  { id: 4, nombre: "Fragancias" },
+  { id: 5, nombre: "Uñas" },
+];
+
+const PRODUCTOS = [
+  { id: 1, nombre: "Base de maquillaje mate", categoriaId: 1, precio: 68000, descuento: 0, nuevo: true, imagen: "assets/images/1-base-de-maquillaje-mate.jfif", descripcion: "Cobertura media-alta con acabado mate de larga duración, ideal para piel mixta a grasa." },
+  { id: 2, nombre: "Labial líquido rojo clásico", categoriaId: 1, precio: 42000, descuento: 15, nuevo: false, imagen: "assets/images/2-labial-liquido-rojo-clasico.png", descripcion: "Fórmula líquida de alta pigmentación con acabado mate y larga duración." },
+  { id: 3, nombre: "Rímel volumen XL", categoriaId: 1, precio: 39000, descuento: 0, nuevo: false, imagen: "assets/images/3-rimel-volumen-xl.jfif", descripcion: "Cepillo curvo que separa y multiplica el volumen de las pestañas sin apelmazar." },
+  { id: 4, nombre: "Paleta de sombras nude", categoriaId: 1, precio: 75000, descuento: 10, nuevo: true, imagen: "assets/images/4-paleta-de-sombras-nude.jfif", descripcion: "12 tonos tierra altamente pigmentados, perfectos para looks de día y de noche." },
+  { id: 5, nombre: "Delineador en gel negro", categoriaId: 1, precio: 35000, descuento: 0, nuevo: false, imagen: "assets/images/5-delineador-en-gel-negro.jfif", descripcion: "Trazo preciso de secado rápido y resistente al agua." },
+  { id: 6, nombre: "Sérum de vitamina C", categoriaId: 2, precio: 89000, descuento: 0, nuevo: true, imagen: "assets/images/6-serum-de-vitamina-c.jfif", descripcion: "Ilumina y unifica el tono de la piel mientras la protege de los radicales libres." },
+  { id: 7, nombre: "Crema hidratante de día", categoriaId: 2, precio: 62000, descuento: 0, nuevo: false, imagen: "assets/images/7-crema-hidratante-de-dia.png", descripcion: "Hidratación ligera de absorción rápida con protección antioxidante." },
+  { id: 8, nombre: "Limpiador facial en espuma", categoriaId: 2, precio: 45000, descuento: 20, nuevo: false, imagen: "assets/images/8-limpiador-facial-en-espuma.jfif", descripcion: "Limpia a fondo sin resecar, ideal para uso diario en cualquier tipo de piel." },
+  { id: 9, nombre: "Mascarilla de arcilla verde", categoriaId: 2, precio: 48000, descuento: 0, nuevo: false, imagen: "assets/images/9-mascarilla-de-arcilla-verde.jfif", descripcion: "Absorbe el exceso de grasa y minimiza la apariencia de los poros." },
+  { id: 10, nombre: "Protector solar facial SPF 50", categoriaId: 2, precio: 58000, descuento: 0, nuevo: true, imagen: "assets/images/10-protector-solar-facial-spf-50.jfif", descripcion: "Protección amplia contra rayos UVA/UVB con acabado ligero, no graso." },
+  { id: 11, nombre: "Loción corporal de karité", categoriaId: 2, precio: 46000, descuento: 0, nuevo: false, imagen: "assets/images/11-locion-corporal-de-karite.jfif", descripcion: "Nutre profundamente la piel seca con manteca de karité y absorción rápida." },
+  { id: 12, nombre: "Exfoliante corporal de café", categoriaId: 2, precio: 44000, descuento: 15, nuevo: false, imagen: "assets/images/12-exfoliante-corporal-de-cafe.jfif", descripcion: "Elimina células muertas y reactiva la circulación con partículas de café natural." },
+  { id: 13, nombre: "Aceite corporal seco", categoriaId: 2, precio: 52000, descuento: 0, nuevo: false, imagen: "assets/images/13-aceite-corporal-seco.jfif", descripcion: "Hidrata y da brillo saludable a la piel sin dejar sensación grasosa." },
+  { id: 14, nombre: "Jabón artesanal de avena", categoriaId: 2, precio: 22000, descuento: 0, nuevo: false, imagen: "assets/images/14-jabon-artesanal-de-avena.jfif", descripcion: "Limpieza suave y calmante, elaborado con ingredientes naturales." },
+  { id: 15, nombre: "Crema de manos intensiva", categoriaId: 2, precio: 26000, descuento: 0, nuevo: false, imagen: "assets/images/15-crema-de-manos-intensiva.jfif", descripcion: "Repara y protege la piel de las manos incluso en climas fríos." },
+  { id: 16, nombre: "Shampoo reparador de puntas", categoriaId: 3, precio: 48000, descuento: 0, nuevo: false, imagen: "assets/images/16-shampoo-reparador-de-puntas.jfif", descripcion: "Repara puntas abiertas y fortalece la fibra capilar desde la raíz." },
+  { id: 17, nombre: "Acondicionador hidratante", categoriaId: 3, precio: 48000, descuento: 0, nuevo: false, imagen: "assets/images/17-acondicionador-hidratante.jfif", descripcion: "Desenreda e hidrata dejando el cabello suave y manejable." },
+  { id: 18, nombre: "Mascarilla capilar de keratina", categoriaId: 3, precio: 58000, descuento: 10, nuevo: true, imagen: "assets/images/18-mascarilla-capilar-de-keratina.jfif", descripcion: "Tratamiento intensivo semanal que sella la fibra capilar y reduce el frizz." },
+  { id: 19, nombre: "Aceite de argán puro", categoriaId: 3, precio: 65000, descuento: 0, nuevo: false, imagen: "assets/images/19-aceite-de-argan-puro.jfif", descripcion: "Aporta brillo y nutrición profunda sin apelmazar el cabello." },
+  { id: 20, nombre: "Spray protector de calor", categoriaId: 3, precio: 39000, descuento: 0, nuevo: false, imagen: "assets/images/20-spray-protector-de-calor.jfif", descripcion: "Protege el cabello del daño térmico al usar plancha o secador." },
+  { id: 21, nombre: "Perfume floral bloom", categoriaId: 4, precio: 145000, descuento: 0, nuevo: true, imagen: "assets/images/21-perfume-floral-bloom.jfif", descripcion: "Fragancia floral fresca con notas de jazmín y peonía." },
+  { id: 22, nombre: "Eau de toilette citrus", categoriaId: 4, precio: 98000, descuento: 0, nuevo: false, imagen: "assets/images/22-eau-de-toilette-citrus.jfif", descripcion: "Notas cítricas energizantes, perfecta para el día a día." },
+  { id: 23, nombre: "Perfume amaderado noir", categoriaId: 4, precio: 152000, descuento: 10, nuevo: false, imagen: "assets/images/23-perfume-amaderado-noir.jfif", descripcion: "Fragancia intensa y envolvente con base amaderada para la noche." },
+  { id: 24, nombre: "Colonia fresca marina", categoriaId: 4, precio: 89000, descuento: 0, nuevo: false, imagen: "assets/images/24-colonia-fresca-marina.jfif", descripcion: "Aroma fresco y ligero inspirado en la brisa del mar." },
+  { id: 25, nombre: "Body mist de vainilla", categoriaId: 4, precio: 42000, descuento: 0, nuevo: true, imagen: "assets/images/25-body-mist-de-vainilla.jfif", descripcion: "Fragancia corporal dulce y suave, ideal para uso diario." },
+  { id: 26, nombre: "Esmalte en gel rosa palo", categoriaId: 5, precio: 32000, descuento: 0, nuevo: false, imagen: "assets/images/26-esmalte-en-gel-rosa-palo.jfif", descripcion: "Color uniforme de alta durabilidad con acabado brillante tipo gel." },
+  { id: 27, nombre: "Esmalte semipermanente nude", categoriaId: 5, precio: 36000, descuento: 0, nuevo: false, imagen: "assets/images/27-esmalte-semipermanente-nude.jfif", descripcion: "Tono nude versátil con hasta 2 semanas de duración." },
+  { id: 28, nombre: "Kit de manicure básico", categoriaId: 5, precio: 55000, descuento: 20, nuevo: false, imagen: "assets/images/28-kit-de-manicure-basico.jfif", descripcion: "Set completo de herramientas esenciales para el cuidado de las uñas." },
+  { id: 29, nombre: "Endurecedor de uñas", categoriaId: 5, precio: 28000, descuento: 0, nuevo: false, imagen: "assets/images/29-endurecedor-de-unas.jfif", descripcion: "Fortalece uñas débiles o quebradizas con uso regular." },
+  { id: 30, nombre: "Top coat de brillo extremo", categoriaId: 5, precio: 30000, descuento: 0, nuevo: false, imagen: "assets/images/30-top-coat-de-brillo-extremo.jfif", descripcion: "Sella el color y aporta un brillo intenso de larga duración." },
+];
